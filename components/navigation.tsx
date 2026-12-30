@@ -14,15 +14,11 @@ const menuSections = [
     links: [
       { href: "/", label: "Home" },
       { href: "/experience", label: "Experience" },
-      { href: "/skills", label: "Skills" },
-      { href: "/entrepreneurship", label: "Ventures" },
+      { href: "/skills", label: "Mythology" },
+      { href: "/entrepreneurship", label: "What I’m building" },
       { href: "/fun-stuff", label: "Fun Stuff" },
-      { href: "/contact", label: "Contact" }
+      { href: "/contact", label: "Say hi" }
     ]
-  },
-  {
-    label: "Initiatives",
-    links: [{ href: "/initiatives/ocean-bars", label: "Ocean Bars" }]
   }
 ];
 

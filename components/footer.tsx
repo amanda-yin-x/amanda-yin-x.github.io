@@ -4,7 +4,7 @@ import { siteTagline } from "@/lib/site";
 
 const socialLinks = [
   {
-    href: "mailto:yixin.yin@mail.utoronto.ca",
+    href: "mailto:yinamanda97@gmail.com",
     label: "Email",
     icon: Mail
   },

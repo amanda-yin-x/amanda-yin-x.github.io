@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 1400">
+  <!-- Feather the extra pigment inside the original sketchbook, away from the autograph and sky. -->
+  <defs>
+    <filter id="feather" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <path fill="white" filter="url(#feather)" d="
+    M302 652 299 313 323 265 349 333 366 292 380 326 414 237 449 335
+    481 337 504 344 518 371 550 317 562 312 572 322 603 288 620 311
+    635 291 665 249 704 276 719 287 727 317 715 333 741 362 768 374
+    792 368 802 583 824 841 824 982 729 998 694 1051 663 1045
+    582 977 535 964 512 1027 335 1026 312 960Z"/>
+</svg>

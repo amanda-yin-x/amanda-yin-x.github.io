@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
-import { PageWrapper } from "@/components/page-wrapper";
-import { SkillsPageContent } from "@/components/skills-page-content";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Skills · Amanda Yin",
-  description:
-    "Core stack, infra rabbit holes, and a less-corporate explanation of how Amanda Yin actually likes to work."
+export const metadata = {
+  title: "Mythology",
+  description: "A few things I believe about starting, building and changing my mind.",
 };
 
-export default function SkillsPage() {
+export default function Mythology() {
   return (
-    <PageWrapper>
-      <SkillsPageContent />
-    </PageWrapper>
+    <article>
+      <div className="return"><Link href="/experience">Past</Link></div>
+      <h1>Mythology</h1>
+      <p>I believe anyone can learn to do what they set their mind to. You just have to be willing to be a beginner for a while.</p>
+      <p>I do my best thinking when I’m making something. Ten minutes with a rough first version can poke a hole in an idea I’ve been keen on all afternoon.</p>
+      <p>So I start before I feel ready. I build a little, ask what I got wrong, and try again. I’d rather be on my third attempt than still planning the perfect first one.</p>
+    </article>
   );
 }

@@ -11,11 +11,11 @@ export function ContactPageContent() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("yixin.yin@mail.utoronto.ca");
+      await navigator.clipboard.writeText("yinamanda97@gmail.com");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = "mailto:yixin.yin@mail.utoronto.ca";
+      window.location.href = "mailto:yinamanda97@gmail.com";
     }
   };
 
@@ -66,7 +66,7 @@ export function ContactPageContent() {
           <div className="space-y-2">
             <h2 className="font-serif text-2xl font-medium text-ink">Book a chat</h2>
             <p className="max-w-md text-inkLight">
-              I'd love to hear about what you're working on. Schedule a 30-minute call and let's explore ideas together.
+              I&apos;d love to hear about what you&apos;re working on. Schedule a 30-minute call and let&apos;s explore ideas together.
             </p>
           </div>
 
@@ -98,7 +98,7 @@ export function ContactPageContent() {
             </div>
             <div>
               <p className="text-sm text-inkFaded">Email me directly</p>
-              <p className="font-medium text-ink">yixin.yin@mail.utoronto.ca</p>
+              <p className="font-medium text-ink">yinamanda97@gmail.com</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -121,7 +121,7 @@ export function ContactPageContent() {
               )}
             </Button>
             <Button asChild variant="secondary" size="sm">
-              <a href="mailto:yixin.yin@mail.utoronto.ca">
+              <a href="mailto:yinamanda97@gmail.com">
                 Open mail app
               </a>
             </Button>

@@ -1,0 +1,122 @@
+.tea, .cinema {
+  --rose: #e34c56;
+  --mint: #32b6aa;
+  --gold: #ffbf45;
+  --lilac: #916dc0;
+  --night: #241e3d;
+  --tea: #bd562a;
+  --china: #fff5d9;
+  margin: 23px auto 26px;
+  position: relative;
+  width: min(88%, 360px);
+  color: var(--ink);
+}
+.cinema { width: min(96%, 460px); margin-block: 32px 12px; }
+.tea > svg, .cinema > svg { width: 100%; height: auto; }
+.tea button, .cinema button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  right: -24px;
+  bottom: -11px;
+  color: var(--quiet);
+  border-radius: 50%;
+}
+.cinema button { bottom: -4px; right: -15px; }
+.tea button:hover, .cinema button:hover { color: var(--ink); }
+.tea button:hover svg, .cinema button:hover svg { transform: rotate(-25deg); }
+.pot { transform-origin: 185px 65px; }
+.hand { transform-origin: 105px 98px; }
+.pour { opacity: 0; stroke-dasharray: 1; }
+.beam { opacity: .23; }
+.innerBeam { opacity: .14; }
+.crank { transform-origin: 58px 149px; }
+.dust { transform-origin: 168px 137px; }
+@keyframes drift {
+  0%, 18% { transform: translateX(-22px); opacity: 0; }
+  65% { transform: translate(4px,-6px) rotate(-3deg); opacity: .9; }
+  100% { transform: none; opacity: 1; }
+}
+.door { transform: scaleX(.26); transform-origin: 354px 145px; }
+.key { transform-origin: 277px 150px; }
+.eyes { transform-box: fill-box; transform-origin: center; }
+.reel { transform-box: fill-box; transform-origin: center; }
+.sparkle { transform-box: fill-box; transform-origin: center; }
+.splash { opacity: 0; transform-origin: 205px 104px; }
+@keyframes droplets {
+  from { opacity: 0; transform: translateY(3px) scale(.4); }
+  25% { opacity: 1; }
+  70% { opacity: .85; transform: translateY(-3px); }
+  to { opacity: 0; transform: translateY(4px) scale(1.15); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pot { animation: tip 3.3s ease-in-out both; }
+  .hand { animation: wind 2.85s ease-in-out both; }
+  .splash { animation: droplets .48s ease-out 1.05s 2; }
+  .pour { animation: pour 3.3s linear both; }
+  .steam { animation: steam 2s ease-out 1.35s both; stroke-dasharray: 1; }
+  .float { animation: rise 1.7s ease-out 1.7s both; }
+  .floatLater { animation: rise 1.6s ease-out 2.1s both; }
+  .sparkle { animation: twinkle 1.4s ease-out 2s both; }
+  .dust { animation: drift 3.8s ease-out both; }
+  .innerBeam { animation: lamp 1.7s ease .55s both; }
+  .crank { animation: roll 4.4s cubic-bezier(.24,.16,.54,1) both; }
+  .reel { animation: roll 4.4s cubic-bezier(.24,.16,.54,1) both; }
+  .beam { animation: lamp 1.35s ease .25s both; }
+  .door { animation: open 1.9s cubic-bezier(.45,0,.25,1) .65s both; }
+  .key { animation: swing 2.4s ease-in-out .5s both; }
+  .eyes { animation: blink .55s ease 2.9s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tea button, .cinema button { display: none; }
+}
+@keyframes tip {
+  0%, 100% { transform: rotate(0); }
+  24%, 63% { transform: rotate(16deg); }
+  82% { transform: rotate(-1deg); }
+}
+@keyframes wind {
+  0% { transform: rotate(-190deg); }
+  75% { transform: rotate(8deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pour {
+  0%, 19% { opacity: 0; stroke-dashoffset: 1; }
+  20% { opacity: 1; stroke-dashoffset: 1; }
+  33%, 60% { opacity: 1; stroke-dashoffset: 0; }
+  70% { opacity: 1; stroke-dashoffset: -1; }
+  71%, 100% { opacity: 0; stroke-dashoffset: -1; }
+}
+@keyframes steam {
+  from { opacity: 0; stroke-dashoffset: 1; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate(-5px, 36px) scale(.35); }
+  65% { opacity: 1; transform: translate(4px, 6px) scale(1.15) rotate(12deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes twinkle {
+  from { opacity: 0; transform: scale(.89); }
+  62% { opacity: 1; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes roll { to { transform: rotate(720deg); } }
+@keyframes lamp { from { opacity: 0; } 45% { opacity: .4; } to { opacity: .22; } }
+@keyframes open {
+  0% { transform: scaleX(1); }
+  27% { transform: scaleX(.88); }
+  43% { transform: scaleX(.88); }
+  92% { transform: scaleX(.24); }
+  100% { transform: scaleX(.26); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(32deg); }
+  42% { transform: rotate(-23deg); }
+  66% { transform: rotate(16deg); }
+  85% { transform: rotate(-6deg); }
+}
+@keyframes blink { 0%, 100% { transform: scaleY(1); } 42%, 58% { transform: scaleY(.06); } }

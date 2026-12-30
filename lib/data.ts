@@ -1,9 +1,12 @@
+import { links } from "./links";
+
 export type ExperienceCategory = "all" | "swe" | "research" | "teaching";
 
 export type Experience = {
   id: string;
   company: string;
   team?: string;
+  supervisor?: { name: string; href: string };
   title: string;
   location: string;
   timeframe: string;
@@ -15,10 +18,45 @@ export type Experience = {
   detailHref?: string;
   actionHref?: string;
   actionLabel?: string;
+  awardHref?: string;
   actionExternal?: boolean;
 };
 
 export const experiences: Experience[] = [
+  {
+    id: "aisci-2027",
+    company: "AI Safety Collective at Irvine",
+    title: "Research Mentor · Evaluation Awareness",
+    timeframe: "Jan 5–26, 2027 · Upcoming",
+    location: "",
+    categories: ["teaching"],
+    highlights: [
+      "I’ll mentor a small team studying when an AI model notices it’s being tested.",
+      "We’ll keep the final request the same and vary how much routine work comes first. Then we’ll check how often the model flags the situation as a test."
+    ],
+    tags: ["AI safety", "Model evaluations", "Mentorship"],
+    actionHref: links.aisci,
+    actionLabel: "Read the project plan",
+    order: 20270105
+  },
+  {
+    id: "arena-9",
+    company: "ARENA 9.0",
+    title: "Fellow · ML Engineering for AI Safety and Alignment",
+    timeframe: "Oct – Nov 2026",
+    location: "London, UK",
+    categories: ["research", "swe"],
+    highlights: [
+      "I was one of 30 fellows selected from 700 applicants.",
+      "I learned to trace how transformers make decisions, train agents with reinforcement learning, and design evaluations for language models.",
+      "For my capstone, I explored homeostasis as an approach to alignment. Could the way living systems keep themselves in balance teach us something about building AI?",
+      "I met a lot of people I’d happily spend another month puzzling through these questions with."
+    ],
+    tags: ["Mechanistic interpretability", "Reinforcement learning", "LLM evaluations", "Alignment science"],
+    actionHref: links.arena,
+    actionLabel: "Explore the ARENA curriculum",
+    order: 20261106
+  },
   {
     id: "boosted-2026",
     company: "Boosted.ai",
@@ -42,19 +80,18 @@ export const experiences: Experience[] = [
     company: "Apart Research",
     team:
       "Secure Program Synthesis Fellowship · Mentored by Max von Hippel (Anduril Industries, Benchify)",
-    title: "Research Fellow",
+    title: "Research Fellow · Formal Verification of AI Agent Tool Calls",
     location: "Contract Part-time",
-    timeframe: "Jun 2026 – Present",
-    status: "Current",
+    timeframe: "Jun 2026 – Nov 2026",
     categories: ["research"],
     highlights: [
-      "Designing a formal agent-permission system that replaces fragile LLM-as-judge checks with enforceable permissions and runtime monitoring.",
-      "Writing policies in a high-level DSL, compiling them to monitorable LTLf formulas, and machine-checking soundness in Lean 4.",
-      "Combining Claude Code-style per-tool prompts with AWS IAM-style policy expressiveness, provenance constraints, and information-flow labels.",
-      "Evaluating on AgentDojo and AI-control benchmarks while working toward an open-source implementation and a short ETAPS/TACAS 2027 paper."
+      "I worked on a system that checks an AI agent’s tool calls against explicit permissions at runtime, without relying on another model to judge them.",
+      "I translated policies from a high-level DSL into LTLf formulas for runtime monitoring and worked on checking soundness in Lean 4.",
+      "I explored how to combine Claude Code-style prompts for individual tools with AWS IAM-style policies, including rules about where data came from and where it could go.",
+      "I worked on evaluations using AgentDojo and AI control benchmarks, with the goal of releasing an open-source implementation and submitting a short paper to ETAPS/TACAS 2027."
     ],
     tags: ["AI security", "Runtime monitoring", "LTLf", "Lean 4", "Program synthesis"],
-    order: 20260630
+    order: 202611
   },
   {
     id: "pac-bayes-2026",
@@ -62,17 +99,16 @@ export const experiences: Experience[] = [
     team: "Department of Computer Science · Supervised by Prof. Tim G. J. Rudner",
     title: "Student Researcher · AI Trustworthiness & Safety",
     location: "Toronto, ON · Contract Part-time",
-    timeframe: "May 2026 – Present",
-    status: "Current",
+    timeframe: "May 2026 – Dec 2026",
     categories: ["research"],
     highlights: [
-      "Researching AI trustworthiness and safety through uncertainty, interpretability, and non-vacuous PAC-Bayes generalization.",
+      "Studied AI trustworthiness and safety through uncertainty, interpretability, and non-vacuous PAC-Bayes generalization.",
       "Built a Qwen3 + Aegis 2.0 safety-classification pipeline to compare reasoning and non-reasoning inference, prompt sensitivity, and safe-versus-unsafe recall tradeoffs.",
-      "Training compressed LoRA and LoRA-XS adapters, connecting adapter size and validation error to future PAC-Bayes guarantees.",
+      "Trained compressed LoRA and LoRA-XS adapters to study how adapter size and validation error relate to PAC-Bayes guarantees.",
       "Co-supervised by Tom Lamb and Vasisht Duddu."
     ],
     tags: ["AI safety", "PAC-Bayes", "Qwen3", "LoRA-XS", "Interpretability"],
-    order: 20260520
+    order: 202612
   },
   {
     id: "microsoft-s25",
@@ -94,16 +130,19 @@ export const experiences: Experience[] = [
     id: "dsi-2025",
     company: "Data Sciences Institute",
     team: "University of Toronto",
+    supervisor: { name: "Prof. Samin Aref", href: links.aref },
     title: "Researcher",
     location: "Contract · Toronto / Remote",
     timeframe: "Apr 2025 – Nov 2025",
     categories: ["research"],
-    actionHref: "https://arxiv.org/pdf/2601.07878",
-    actionLabel: "Read my paper",
+    actionHref: links.paper,
+    awardHref: links.award,
+    actionLabel: "Read the paper (PDF)",
     actionExternal: true,
     highlights: [
-      "Summer research fellow (2025); co-first authored “Sliced-Wasserstein Distribution Alignment,” accepted to ICAART 2026.",
-      "Paper won Best Paper among 600+ submissions.",
+      "I was fortunate to receive a grant of CAD 7,200 from the Data Sciences Institute to support this research.",
+      "I co-first authored “Sliced-Wasserstein Distribution Alignment Loss Improves the Ultra-Low-Bit Quantization of Large Language Models” during my summer research fellowship.",
+      "Our paper won the Best Paper Award at ICAART 2026.",
       "Explored weight and activation quantization using mathematical optimization for efficient LLM training/inference.",
       "Collaborated on applied research, experimentation, and writing."
     ],
@@ -114,21 +153,21 @@ export const experiences: Experience[] = [
     id: "marl-2026",
     company: "University of Toronto",
     team: "Department of Computer Science · Supervised by Prof. Peter Marbach",
-    title: "Student Researcher · MARL Theory",
+    title: "Student Researcher · Multi-Agent Reinforcement Learning",
     location: "Toronto, ON · Contract Part-time",
-    timeframe: "May 2026 – Present",
-    status: "Current",
+    timeframe: "May 2026 – Dec 2026",
     categories: ["research"],
     actionHref: "https://www.cs.toronto.edu/~marbach/WEB/research.html",
     actionLabel: "View related research",
     actionExternal: true,
     highlights: [
-      "Developing theoretical foundations for multi-agent reinforcement learning using Observer-Actor Systems.",
-      "Studying how mathematical coordination models can help multiple agents share information and behave predictably.",
-      "Drawing on insights from sociology, opinion dynamics, economics, game theory, and social-network analysis."
+      "Our paper was accepted to AAMAS 2027 Findings.",
+      "Worked on the theoretical foundations of multi-agent reinforcement learning using Observer-Actor Systems.",
+      "Studied how mathematical coordination models can help multiple agents share information and behave predictably.",
+      "Drew on ideas from sociology, opinion dynamics, economics, game theory, and social network analysis."
     ],
     tags: ["MARL", "Observer-Actor Systems", "Game theory", "Social networks", "RL"],
-    order: 20260510
+    order: 202612
   },
   {
     id: "taisi-2026",
@@ -219,30 +258,6 @@ export const experiences: Experience[] = [
     order: 20240420
   }
 ];
-
-export const skills = [
-  { name: "React", description: "Productive, accessible frontends", level: 5 },
-  { name: "TypeScript", description: "Typed systems that scale", level: 5 },
-  { name: "GraphQL", description: "Schema-first collaboration", level: 4 },
-  { name: "Rust", description: "Systems integration for Outlook data bridge", level: 3 },
-  { name: "C++", description: "Native pipelines and integrations", level: 3 },
-  { name: "Windows APIs / MAPI", description: "Bridging legacy PST to modern UX", level: 3 },
-  { name: "Ruby on Rails", description: "API + data modeling", level: 4 },
-  { name: "LLM Quantization", description: "Weight/activation optimization", level: 4 },
-  { name: "Optimization", description: "Mathematical methods for efficiency", level: 4 },
-  { name: "Research Writing", description: "Papers and publication prep", level: 4 },
-  { name: "ML Pipelines", description: "Feature engineering & ranking", level: 4 },
-  { name: "Data Systems", description: "SQL, Solr, MongoDB", level: 4 },
-  { name: "Leadership", description: "Specs, ticketing, cross-team syncs", level: 4 }
-];
-
-export const toolbox = {
-  languages: ["TypeScript", "Rust", "C++", "JavaScript"],
-  frontend: ["React", "GraphQL", "Framer Motion", "TailwindCSS"],
-  backend: ["Ruby on Rails", "Node.js", "GraphQL APIs"],
-  dataML: ["LLM quantization", "PyTorch", "Solr", "SQL", "MongoDB"],
-  systems: ["Windows APIs / MAPI", "S3", "Experimentation", "System design"]
-};
 
 export const principles = [
   {

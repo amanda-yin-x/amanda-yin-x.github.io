@@ -22,7 +22,7 @@ export function ContactForm() {
     }
 
     const body = encodeURIComponent(`${message}\n\nFrom: ${name || "Someone"} <${email}>`);
-    const mailto = `mailto:yixin.yin@mail.utoronto.ca?subject=Hello from your site&body=${body}`;
+    const mailto = `mailto:yinamanda97@gmail.com?subject=Hello from your site&body=${body}`;
     window.location.href = mailto;
     setStatus("sent");
     form.reset();

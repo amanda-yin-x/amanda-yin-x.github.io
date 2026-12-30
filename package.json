@@ -4,16 +4,19 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/export.mjs",
+    "start": "node scripts/serve.mjs",
     "lint": "next lint",
-    "export": "next build"
+    "export": "npm run build",
+    "guestbook": "node guestbook/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test guestbook/server.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.0",
     "framer-motion": "^11.1.7",
     "lucide-react": "^0.372.0",
-    "next": "14.2.5",
+    "next": "^14.2.35",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "tailwind-merge": "^2.3.0"
@@ -23,6 +26,8 @@
     "@types/react": "^18.2.66",
     "@types/react-dom": "^18.2.21",
     "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.3",
     "typescript": "^5.4.3"

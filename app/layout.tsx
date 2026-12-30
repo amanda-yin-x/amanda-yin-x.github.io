@@ -1,50 +1,31 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Playfair_Display, Caveat } from "next/font/google";
-import { siteTagline } from "@/lib/site";
+import { Index } from "@/components/index";
+import { PenPatterns } from "@/components/pen";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap"
-});
-
-const serif = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap"
-});
-
-const hand = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap"
-});
-
 export const metadata: Metadata = {
-  title: "Amanda Yin",
-  description:
-    "Portfolio of Amanda Yin - AI security researcher, software engineer, builder, and side quest collector.",
+  title: { default: "Amanda Yin", template: "%s · Amanda Yin" },
+  description: "I build things and poke assumptions. I work on technical AI safety.",
   metadataBase: new URL("https://amanda-yin-x.github.io"),
-  openGraph: {
-    title: "Amanda Yin",
-    description:
-      `${siteTagline} AI security research, software, ventures, and the things Amanda Yin is currently making.`,
-    type: "website",
-    url: "https://amanda-yin.com",
-    images: [{ url: "/profile.svg", width: 1200, height: 630, alt: "Amanda Yin" }]
-  }
 };
 
-export default function RootLayout({
-  children
-}: {
-  children: React.ReactNode;
-}) {
+// Run before the first paint. Without storage or JS, the system media query still works.
+const appearance = `try{const mode=localStorage.getItem('ayin:theme');if(mode==='light'||mode==='dark'||mode==='pink')document.documentElement.dataset.theme=mode}catch{}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${hand.variable}`}>
-      <body className="bg-parchment text-ink antialiased font-sans">
-        {children}
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: appearance }} />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/lora-latin-wght-normal.woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <PenPatterns />
+        <div className="sheet">
+          <Index />
+          <main id="main" tabIndex={-1}>{children}</main>
+        </div>
       </body>
     </html>
   );
