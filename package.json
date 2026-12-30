@@ -11,7 +11,7 @@
     "guestbook": "node guestbook/server.mjs",
     "happiness": "node guestbook/neon/manage.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test guestbook/server.test.mjs"
+    "test": "node --test guestbook/*.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.0",

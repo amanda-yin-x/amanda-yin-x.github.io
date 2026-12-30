@@ -6,7 +6,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Amanda Yin", template: "%s · Amanda Yin" },
   description: "I build things and poke assumptions. I work on technical AI safety.",
-  metadataBase: new URL("https://amanda-yin-x.github.io"),
+  metadataBase: new URL("https://amandayin.fyi"),
+  // Next resolves "./" against the current route, including generated detail pages.
+  alternates: { canonical: "./" },
+  openGraph: { url: "./", siteName: "Amanda Yin", type: "website" },
 };
 
 // Run before the first paint. Without storage or JS, the system media query still works.
