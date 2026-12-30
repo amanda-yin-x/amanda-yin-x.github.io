@@ -12,7 +12,6 @@ export default function Now() {
       <p>I work on AI safety with short timelines in mind.</p>
       <p>In January, I’ll mentor a team at the <a href={links.aisci}>AI Safety Collective at Irvine</a>. We’ll study whether a model is more likely to spot an audit after a stretch of ordinary work.</p>
       <p>I’m also working on public communication and advocacy around AI safety. I want as many people as possible, especially those outside tech, to understand the risks of AI advancing so quickly while so much power rests with so few companies.</p>
-      <p>A scammer could call you in a loved one’s voice. An automated screening tool could reject your résumé before a person ever reads it. I want people to know when AI is involved and how to question decisions that affect them.</p>
       <p>I recently finished <Link href="/experience#arena-9">ARENA 9.0</Link>, where I explored homeostasis as an approach to AI alignment for my capstone project.</p>
       <h2 id="research-news">Research news</h2>
       <ul className="news">

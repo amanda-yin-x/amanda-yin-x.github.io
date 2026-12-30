@@ -1,4 +1,4 @@
-.tea, .cinema {
+.tea, .cinema, .reading {
   --rose: #e34c56;
   --mint: #32b6aa;
   --gold: #ffbf45;
@@ -11,9 +11,9 @@
   width: min(88%, 360px);
   color: var(--ink);
 }
-.cinema { width: min(96%, 460px); margin-block: 32px 12px; }
-.tea > svg, .cinema > svg { width: 100%; height: auto; }
-.tea button, .cinema button {
+.cinema, .reading { width: min(96%, 460px); margin-block: 32px 12px; }
+.tea > svg, .cinema > svg, .reading > svg { width: 100%; height: auto; }
+.tea button, .cinema button, .reading button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -24,9 +24,9 @@
   color: var(--quiet);
   border-radius: 50%;
 }
-.cinema button { bottom: -4px; right: -15px; }
-.tea button:hover, .cinema button:hover { color: var(--ink); }
-.tea button:hover svg, .cinema button:hover svg { transform: rotate(-25deg); }
+.cinema button, .reading button { bottom: -4px; right: -15px; }
+.tea button:hover, .cinema button:hover, .reading button:hover { color: var(--ink); }
+.tea button:hover svg, .cinema button:hover svg, .reading button:hover svg { transform: rotate(-25deg); }
 .pot { transform-origin: 185px 65px; }
 .hand { transform-origin: 105px 98px; }
 .pour { opacity: 0; stroke-dasharray: 1; }
@@ -70,7 +70,7 @@
   .eyes { animation: blink .55s ease 2.9s both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tea button, .cinema button { display: none; }
+  .tea button, .cinema button, .reading button { display: none; }
 }
 @keyframes tip {
   0%, 100% { transform: rotate(0); }

@@ -3,14 +3,14 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 // SVG units. The two sleeve segments meet at the elbow. The paw holds the
-// brush 29 units from the bristle tip, which follows the actual painted paths.
+// brush 36 units from the bristle tip, which follows the actual painted paths.
 const shoulder = { x: 80, y: 86 };
-const upper = 15, lower = 16, brush = 29;
+const upper = 15, lower = 16, brush = 36;
 const degrees = 180 / Math.PI;
-const rest = { x: 127, y: 82 };
+const rest = { x: 131, y: 82 };
 
 function pose(tip: { x: number; y: number }) {
-  const angle = Math.atan2(tip.y - shoulder.y, tip.x - shoulder.x) - .24;
+  const angle = Math.atan2(tip.y - shoulder.y, tip.x - shoulder.x) - .21;
   const x = tip.x - brush * Math.cos(angle);
   const y = tip.y - brush * Math.sin(angle);
   const dx = x - shoulder.x, dy = y - shoulder.y;
@@ -29,24 +29,37 @@ function pose(tip: { x: number; y: number }) {
 
 const restingPose = pose(rest);
 
-// Uninked paths lift the brush between the palette, ridge and lake.
+// The brush follows the centre of each inked shape. A clip keeps the
+// tapered wingtips, beak and forked tail when the strokes are revealed.
 const movements = [
-  { ms: 610, d: "M127 82 Q108 97 115 125" },
-  { ms: 280, d: "M115 125 q5 3 0 0" },
-  { ms: 670, d: "M115 125 Q134 108 118 76" },
-  { ms: 570, d: "M118 76 Q124 73 128 74 L134 72", color: "#ffdc78", width: 2.1 },
-  { ms: 370, d: "M134 72 Q136 83 119 92" },
-  { ms: 590, d: "M119 92 Q125 90 130 91 T137 90", color: "#fff1a7", width: 2.1 },
-  { ms: 290, d: "M137 90 Q138 95 133 99" },
-  { ms: 530, d: "M133 99 Q127 99 124 101 L118 101", color: "#fff6cf", width: 1.75 },
-  { ms: 570, d: "M118 101 Q113 91 127 82" },
+  { ms: 540, d: "M131 82 Q118 107 125 122" },
+  { ms: 210, d: "M125 122 q4 2 0 0" },
+  { ms: 780, d: "M125 122 C147 97 132 65 111 48" },
+  {
+    ms: 640, d: "M111 48 Q118 47 121 53",
+    shape: "M110 48Q117 45 122 52L121 54Q118 51 115 51l1-1-3 .2 1-1Z"
+  },
+  {
+    ms: 630, d: "M121 53 Q123 47 130 46",
+    shape: "M119.5 53Q123 45 131 45.7l-4 2 .5.8-2.6.6.6.8q-2 .8-4 4Z"
+  },
+  { ms: 330, d: "M130 46 Q132 51 124 52" },
+  {
+    ms: 630, d: "M124 52 Q120 52 117 56",
+    shape: "M126 52l-2.2-.4q-1-1.9-4.5 1.4l-4 2.8 3.5-.8-.4 2 3.2-3.3 2.2-.4Z"
+  },
+  { ms: 770, d: "M117 56 Q137 67 131 82" },
 ];
 
 export function BrushStrokes() {
   return <g fill="none" strokeLinecap="round" aria-hidden>
-    {movements.map(({d, color, width}, i) => (
-      <path key={i} data-stroke={i} d={d} pathLength="1"
-        stroke={color ?? "none"} strokeWidth={width} strokeDasharray="1 1" />
+    {movements.map(({d, shape}, i) => (
+      <g key={i}>
+        {shape && <clipPath id={`swallow-${i}`}><path fill="black" d={shape}/></clipPath>}
+        <path data-stroke={i} d={d} pathLength="1"
+          clipPath={shape ? `url(#swallow-${i})` : undefined}
+          stroke={shape ? "#251d35" : "none"} strokeWidth="6" strokeDasharray="1 1" />
+      </g>
     ))}
   </g>;
 }
@@ -66,10 +79,10 @@ export function Paintbrush() {
       <circle cx="11.5" cy="2.6" r=".9" fill="#ffd478" strokeWidth=".4"/>
     </g>
     <g data-joint="paw" transform={restingPose[2]}>
-      <path d="M-8 0Q-7-1 21-1.2V1L-7 1Z" fill="#b04028" strokeWidth=".88"/>
-      <path d="m14-1.4 7-.2v3h-7Z" fill="#efb046" strokeWidth=".68"/>
-      <path d="M21-1.5C25-3 26-.4 29 0q-4 3-8 1.3Z" fill="#453040" strokeWidth=".72"/>
-      <path d="M24-1Q27 0 29 0l-4 1.8Z" stroke="none" fill="#ffdf7e"/>
+      <path d="M-8 0Q-7-1 28-1.2V1L-7 1Z" fill="#b04028" strokeWidth=".88"/>
+      <path d="m21-1.4 7-.2v3h-7Z" fill="#efb046" strokeWidth=".68"/>
+      <path d="M28-1.5C32-3 33-.4 36 0q-4 3-8 1.3Z" fill="#453040" strokeWidth=".72"/>
+      <path d="M31-1Q34 0 36 0l-4 1.8Z" stroke="none" fill="#231e45"/>
       <path d="M-3-4c5-4 11 0 8 5 1 4-5 5-8 3Z" fill="#fff9e9"/>
       <path d="M1-3q4 1 2 4M-1-3q3 2 2 4m-3 1 2 1" strokeWidth=".72"/>
     </g>
@@ -97,7 +110,10 @@ export function Painter({ children }: { children: ReactNode }) {
     function finish() {
       cancelAnimationFrame(frame);
       setPose(restingPose);
-      for (const step of steps) step.path.removeAttribute("stroke-dashoffset");
+      for (const step of steps) {
+        step.path.removeAttribute("stroke-dashoffset");
+        step.path.style.removeProperty("opacity");
+      }
     }
 
     function play() {
@@ -111,7 +127,10 @@ export function Painter({ children }: { children: ReactNode }) {
         for (const step of steps) {
           const t = Math.min(1, Math.max(0, elapsed / step.ms));
           const progress = t * t * (3 - 2 * t);
-          if (step.color) step.path.setAttribute("stroke-dashoffset", String(1 - progress));
+          if (step.shape) {
+            step.path.setAttribute("stroke-dashoffset", String(1 - progress));
+            step.path.style.opacity = progress > 0 ? "1" : "0";
+          }
           if (!moved && t < 1) {
             setPose(pose(step.path.getPointAtLength(step.length * progress)));
             moved = true;
@@ -145,8 +164,8 @@ export function Painter({ children }: { children: ReactNode }) {
 
   return (
     <button ref={host} type="button" className="painter" disabled={!enabled}
-      aria-label={enabled ? "Replay the rabbit painting the mountain lake" : "A rabbit paints the mountain lake"}
-      title={enabled ? "Watch the rabbit paint again" : undefined} onClick={() => replay.current()}>
+      aria-label={enabled ? "Replay the rabbit painting a swallow over the mountain lake" : "A rabbit paints a swallow over the mountain lake"}
+      title={enabled ? "Watch the rabbit paint the bird again" : undefined} onClick={() => replay.current()}>
       {children}
     </button>
   );

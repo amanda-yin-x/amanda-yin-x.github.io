@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Dormouse } from "./dormouse";
 import { Rose, Sprig } from "./pen";
 import styles from "./folders.module.css";
 
@@ -124,10 +125,28 @@ function Projectionist() {
   );
 }
 
+function Reader() {
+  return (
+    <g>
+      <path d="M140 130c47-5 59-38 38-54-10-9-23 4-12 9q7 2 8-3c-5-2-5 3-1 6 18 17-14 31-33 31Z" fill="#df9063"/>
+      <g className={styles.reader}>
+        <g transform="translate(59 14) rotate(-7 54 68)"><Dormouse /></g>
+      </g>
+      <path d="M65 98q21-9 49 5 25-13 53-8l-4 50-97 1Z" fill="#246f70"/>
+      <path d="M66 93q29-6 48 8 18-12 49-10l-2 42q-22-4-46 7-19-11-47-6Z" fill="#fff3d6"/>
+      <path d="m70 97q26-3 40 6m8-1q19-11 41-8m-46 8 2 37m-41-37 18 1m-19 3 30 3m-28 2 14 2m44-11 22-3m-31 9 32-4m-20 7 14-1" strokeWidth=".8"/>
+      <path d="M147 92q3-1 8-1v23l-4-5-4 5Z" fill="#c8374c"/>
+      <path d="M78 94q-1-9 8-8t8 10q-9 8-16-2Zm56-1c4-15 21-7 15 3q-9 5-15-3Z" fill="#fff1cf"/>
+      <path d="m83 95 .5 3m4-4 .5 5m52-5 .5 3m4-3 .5 3" strokeWidth=".8"/>
+    </g>
+  );
+}
+
 const collections = [
   { id: "art", title: "Art & puzzles", href: "/fun-stuff", Illustration: Grin },
   { id: "me", title: "Me", href: "/misc/me", Illustration: Photographer },
   { id: "horror", title: "Horror movies", href: "/misc/horror-movies", Illustration: Projectionist },
+  { id: "reading", title: "Reading", href: "/misc/reading", Illustration: Reader },
 ];
 
 function Folder({ id, title, href, Illustration }: typeof collections[number]) {
@@ -144,7 +163,12 @@ function Folder({ id, title, href, Illustration }: typeof collections[number]) {
           <path fill="var(--sheet)" d="M27 159 23 69l67-6 7 86Z"/>
           <path fill="var(--sheet)" d="m133 144 12-82 69 7-8 81Z"/>
           {id === "art" ? <path d="m31 77 4 4-3 5-4-4Zm4 43 5-6q-10-7-8-11a7 7 0 0 1 11 2q10-11 11 1 0 4-13 13Z" fill="var(--wash)"/> :
-            id === "horror" ? (
+            id === "reading" ? (
+              <g strokeWidth=".77">
+                <path d="M31 75l23-2m-22 7 37-4m-36 8 21-2m-20 7 34-3m-33 8 27-2m-26 7 18-2m121-22 28 3m-21 3 20 2m-16 3 12 1m-15 3 19 2m-23 2 16 2"/>
+                <path d="M48 71l10-1 4 33-6-7-5 8Z" fill="#e6ad32"/>
+              </g>
+            ) : id === "horror" ? (
               <g>
                 <path d="m151 72 56 6-6 58-56-5Z" fill="var(--wash)"/>
                 <path d="m159 78 40 4-2 22-41-3Zm-3 28 40 3-2 20-40-3Z" fill="var(--sheet)"/>
@@ -192,6 +216,11 @@ function Folder({ id, title, href, Illustration }: typeof collections[number]) {
             <path d="m-31 3-7-4 4 4-4 4 8-3m59-2 7-4-3 5 5 3-9-2" fill="var(--wash)" strokeWidth=".72"/>
             {id==="art" ? <Rose x={0} y={0} scale={1.07}/> : id==="me" ? (
               <g strokeWidth=".9"><circle r="8" fill="#ebb440"/><circle r="5.8" fill="var(--sheet)"/><path d="M0-8q-4-5 0-5t0 5M-4-2 0 0l2-4"/></g>
+            ) : id === "reading" ? (
+              <g strokeWidth=".86">
+                <path d="M-11-5Q-7-8 0-4q5-4 11-1V6Q5 4 0 7q-5-3-11-1Z" fill="var(--sheet)"/>
+                <path d="M0-4V7m-8-9 5 1m-5 2 5 1m6-3 5-1M3 2l5-1"/>
+              </g>
             ) : <path d="M5-8C-12-9-11 11 3 9l4-3C-5 8-4-6 5-8Z" fill="#ffd065"/>}
           </g>
           <text x="120" y="176" fill="currentColor" stroke="none" textAnchor="middle" fontSize={id === "horror" ? 16 : 18} fontStyle="italic">{title}</text>

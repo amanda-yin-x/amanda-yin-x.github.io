@@ -11,7 +11,7 @@ export const introductions = [
     name: "high",
     paragraphs: [
       "If an AI does a week’s work in an hour, how long does it take you to check it?",
-      "Asking people to read faster doesn’t strike me as much of a safety plan. I study how to enforce an AI agent’s permissions as it works and how to tell if a model has spotted a safety test. What I really want to know is how it behaves when it thinks nobody’s watching."
+      "Asking people to read faster doesn’t strike me as much of a safety plan. I study how to enforce an AI agent’s permissions as it works and how to tell if a model has spotted a safety test."
     ]
   },
 ] as const;

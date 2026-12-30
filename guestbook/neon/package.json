@@ -1,0 +1,12 @@
+{
+  "name": "amanda-happiness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "neon functions deploy happiness --src index.mjs"
+  },
+  "dependencies": {
+    "@neon/functions": "0.12.2",
+    "pg": "8.23.1"
+  }
+}

@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 
 type Note = { id: string; note: string; name: string; pending?: boolean };
 
-export function Guestbook({ endpoint }: { endpoint: string }) {
+export function Guestbook({ endpoint, local }: { endpoint: string; local: boolean }) {
   const [notes, setNotes] = useState<Note[]>([]);
   const [state, setState] = useState<"loading" | "offline" | "ready">(endpoint ? "loading" : "offline");
   const [message, setMessage] = useState("");
@@ -16,18 +16,20 @@ export function Guestbook({ endpoint }: { endpoint: string }) {
   const receiptKey = "ayin:note-receipt:" + endpoint;
 
   function receiptHeaders(): Record<string, string> {
-    return receipt.current ? { "X-Note-Receipt": receipt.current } : {};
+    return local && receipt.current ? { "X-Note-Receipt": receipt.current } : {};
   }
 
   useEffect(() => {
     if (!endpoint) return;
     // Keep only the opaque receipt, never the submitted name or text, in tab storage.
-    try { receipt.current = sessionStorage.getItem(receiptKey) || ""; } catch { /* Storage disabled */ }
+    if (local) {
+      try { receipt.current = sessionStorage.getItem(receiptKey) || ""; } catch { /* Storage disabled */ }
+    }
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 15000);
     let mounted = true;
     setState("loading");
-    fetch(endpoint, { headers: receiptHeaders(), signal: controller.signal, cache: "no-store" })
+    fetch(endpoint, { headers: local && receipt.current ? { "X-Note-Receipt": receipt.current } : {}, signal: controller.signal, cache: "no-store" })
       .then(async res => {
         if (!res.ok) throw new Error();
         const data = await res.json();
@@ -36,7 +38,7 @@ export function Guestbook({ endpoint }: { endpoint: string }) {
       }).catch(() => { if (mounted) setState("offline"); })
       .finally(() => clearTimeout(timer));
     return () => { mounted = false; controller.abort(); clearTimeout(timer); };
-  }, [endpoint, attempt, receiptKey]);
+  }, [endpoint, attempt, receiptKey, local]);
 
   useEffect(() => {
     if (!latest.current) return;
@@ -62,19 +64,22 @@ export function Guestbook({ endpoint }: { endpoint: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json", ...receiptHeaders() },
         body: JSON.stringify(Object.fromEntries(data)),
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(15000),
       });
-      if (res.status === 202) {
+      if (res.status === (local ? 202 : 201)) {
         const { pending, item, receipt: token } = await res.json();
-        if (pending !== true || !item?.id || !item.note || !token) throw new Error();
-        receipt.current = token;
-        try { sessionStorage.setItem(receiptKey, token); } catch { /* Keep the in-memory receipt. */ }
+        if (!item?.id || !item.note) throw new Error();
+        if (local) {
+          if (pending !== true || !token) throw new Error();
+          receipt.current = token;
+          try { sessionStorage.setItem(receiptKey, token); } catch { /* Keep the in-memory receipt. */ }
+        }
         latest.current = item.id;
-        setNotes(previous => [{ ...item, pending: true }, ...previous.filter(n => n.id !== item.id)]);
+        setNotes(previous => [{ ...item, pending: local }, ...previous.filter(n => n.id !== item.id)]);
         form.reset();
         setMessage("Sent!");
       } else if (res.status === 429) {
-        setMessage("Too many notes in a short time. Please try again later.");
+        setMessage("That note was already sent, or too many notes came in at once. Please try again later.");
       } else if (res.status === 400) {
         setMessage("Please check the length of your note and leave out web links.");
       } else {
@@ -85,7 +90,7 @@ export function Guestbook({ endpoint }: { endpoint: string }) {
   }
 
   return <>
-    <p className="quiet" id="privacy">Your note and the name you include will appear here. Please leave out sensitive information.</p>
+    <p className="quiet" id="privacy">{local ? "This preview saves notes on this Mac." : "Your note and any name you include will be public as soon as you send them."} Please leave out sensitive information.</p>
     <form onSubmit={send} aria-describedby="privacy" className="guestbook">
       <fieldset disabled={busy || state !== "ready"}>
         <label>Note <small>Up to 280 characters</small>
@@ -98,7 +103,7 @@ export function Guestbook({ endpoint }: { endpoint: string }) {
         <button className="outlined" type="submit"><Mail size={16} strokeWidth={1.5} aria-hidden /> Send!</button>
       </fieldset>
       <p role="status">{state === "loading" ? "Opening the guestbook…" : state === "offline" ?
-        "Submissions are closed for now." : busy ? "Sending…" : message}</p>
+        "The guestbook is unavailable right now." : busy ? "Sending…" : message}</p>
     </form>
     {endpoint && state === "offline" && <button className="outlined" onClick={() => setAttempt(n => n+1)}>Try again</button>}
     {state === "ready" && <section>

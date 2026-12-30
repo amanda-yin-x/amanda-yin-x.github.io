@@ -4,6 +4,7 @@ import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
+import { validate } from "./validate.mjs";
 
 const directory = join(homedir(), ".amanda-good-things");
 const records = join(directory, "notes.json");
@@ -12,18 +13,6 @@ const origin = process.env.SITE_ORIGIN || "http://127.0.0.1:4317";
 const port = Number(process.env.GUESTBOOK_PORT || 4318);
 const allowed = new Set(["approve","reject","remove"]);
 const maxBytes = 4096;
-
-function validate(data) {
-  if (!data || typeof data !== "object" || Array.isArray(data)
-    || Object.keys(data).some(k => !["note","name","website"].includes(k))
-    || typeof data.note !== "string" || typeof (data.name ?? "") !== "string"
-    || data.website || data.note.length > 280 || (data.name ?? "").length > 40) return;
-  const note = data.note.normalize().trim();
-  const name = (data.name || "").normalize().trim();
-  if (!note || /[\r\n]/.test(name) || /[\p{Cc}\p{Cf}]/u.test((note + name).replace(/[\r\n\u200d]/g, ""))
-    || /https?:|www\.|[\w-]+\.(com|net|org|io|ru|xyz)\b/i.test(note + " " + name)) return;
-  return { note, name };
-}
 
 async function body(req) {
   let length = 0;
