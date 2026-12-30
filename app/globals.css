@@ -172,8 +172,18 @@ li + li { margin-top: .5em; }
 }
 .contacts a:hover, .contacts a:focus-visible { text-decoration: underline; border-color: currentColor; }
 .effort { min-height: 44px; min-width: 52px; font-size: 14px; text-align: right; color: var(--quiet); text-decoration: underline dotted var(--rule); }
-.discover { margin: 50px auto 0; text-align: center; }
-.discover em { font-size: 15px; }
+.discover { margin: 38px auto 0; text-align: center; }
+.home-quote {
+  display: block;
+  margin-inline: auto;
+  width: min(100%, 442px);
+  min-height: 3.1em;
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: balance;
+  text-decoration: underline dotted var(--rule);
+}
+.home-quote small { white-space: nowrap; font-size: .92em; font-style: normal; }
 .discover nav { display: flex; justify-content: center; margin-top: 9px; }
 .discover a { position: relative; display: flex; flex-direction: column; align-items: center; padding-block: 7px; width: 60px; gap: 6px; }
 .discover svg { width: 36px; transform: rotate(var(--tilt,-4deg)); transition: transform .17s; }
@@ -196,7 +206,11 @@ li + li { margin-top: .5em; }
   .intro p { white-space: normal; text-wrap: pretty; }
   .contacts { gap: 8px; }
   .contacts a { padding-inline: 10px; font-size: 14px; }
-  .discover { margin-top: 40px; }
+  .discover { margin-top: 28px; }
+}
+@media (max-width: 490px) {
+  .home-quote { min-height: 4.65em; }
+  .discover { margin-top: 18px; }
 }
 @media (min-width: 310px) and (max-width: 470px) {
   .index nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: clamp(20px, 8vw, 35px); }

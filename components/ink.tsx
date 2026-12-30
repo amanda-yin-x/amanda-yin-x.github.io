@@ -1,5 +1,6 @@
 import { Rose, Sprig } from "./pen";
 import { Painter, BrushStrokes, Paintbrush } from "./rabbit-painter";
+import { HomeQuote } from "./home-quote";
 import { links } from "@/lib/links";
 
 const profiles = [
@@ -17,7 +18,7 @@ const profiles = [
 export function SocialCards() {
   return (
     <div className="discover">
-      <em>Curiouser and curiouser!</em>
+      <HomeQuote />
       <nav aria-label="Social profiles">
         {profiles.map(({ label, href, drawing }) =>
           <a key={href} href={href} aria-label={label}>
