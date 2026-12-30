@@ -2,17 +2,36 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { introductions } from "@/lib/introductions";
 import { happiness, links } from "@/lib/links";
 
 export function Lake({src, alt}: {src: string; alt: string}) {
   const [open, setOpen] = useState(false);
   const crane = useRef<HTMLButtonElement>(null);
+  const lake = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismissOutside(event: Event) {
+      const target = event.target;
+      if (!(target instanceof Node) || !lake.current || lake.current.contains(target)) return;
+      // On iOS a tap on the link can focus <main> before dispatching the click.
+      if (event.type === "focusin" && target.contains(lake.current)) return;
+      setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+    };
+  }, [open]);
+
   return (
-    <div className="lake" onKeyDown={e => {
+    <div ref={lake} className="lake" onKeyDown={e => {
       if (e.key === "Escape" && open) { setOpen(false); crane.current?.focus(); }
-    }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+    }}>
       <Link className="painting" href="/fun-stuff/mountain-lake" aria-label="View the original mountain lake watercolor">
         <Image src={src} alt={alt} width={1050} height={1400} priority />
         <Image className="lake-wash" src="/art/watercolor-mountain-lake-home.jpg"

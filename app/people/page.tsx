@@ -8,7 +8,7 @@ const friends: Person[] = [
 ];
 
 const inspirations: Person[] = [
-  { name: "Stefanos", sentence: "A mathematician at heart. The kindest and most inspiring professor I met during my undergrad." },
+  { name: "Stefanos", href: "https://www.math.toronto.edu/aretakis/", sentence: "A mathematician at heart. The kindest and most inspiring professor I met during my undergrad." },
 ];
 
 function Names({ people }: { people: Person[] }) {

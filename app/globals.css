@@ -217,6 +217,7 @@ li + li { margin-top: .5em; }
 }
 @media (hover: none), (any-pointer: coarse), (max-width: 600px) {
   .contacts a, .outlined { min-height: 44px; display: grid; place-items: center; }
+  #fold a { min-height: 44px; display: grid; place-items: center; margin: -4px -12px -11px; }
   .discover nav { margin-inline: auto; display: grid; grid-template-columns: repeat(2, 1fr); max-width: 164px; }
   .discover a { width: auto; }
   .discover span { position: static; visibility: visible; width: auto; font-size: 13px; }
@@ -253,6 +254,7 @@ dd { margin: 0; }
 .people > div { display: block; border: 0; padding: 0; font-size: inherit; }
 .people > div + div { margin-top: 1.3em; }
 .people dt { font-weight: 600; }
+.people dt a:not(:hover, :focus-visible) { text-decoration: none; }
 .people dd { margin-top: .2em; text-wrap: pretty; }
 .filters { display: flex; flex-wrap: wrap; margin: 32px 0 9px; gap: 0 19px; font-size: 16px; }
 .filters button { min-height: 44px; color: var(--quiet); }

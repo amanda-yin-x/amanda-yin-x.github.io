@@ -11,6 +11,7 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const revision = useRef(0);
   const receipt = useRef("");
   const latest = useRef<string | null>(null);
   const receiptKey = "ayin:note-receipt:" + endpoint;
@@ -25,20 +26,49 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
     if (local) {
       try { receipt.current = sessionStorage.getItem(receiptKey) || ""; } catch { /* Storage disabled */ }
     }
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    let mounted = true;
-    setState("loading");
-    fetch(endpoint, { headers: local && receipt.current ? { "X-Note-Receipt": receipt.current } : {}, signal: controller.signal, cache: "no-store" })
-      .then(async res => {
-        if (!res.ok) throw new Error();
-        const data = await res.json();
+    const before = revision.current;
+    let active = true;
+    let retry: ReturnType<typeof setTimeout>;
+    let controller: AbortController;
+    async function load(canRetry: boolean) {
+      controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(endpoint, {
+          headers: local && receipt.current ? { "X-Note-Receipt": receipt.current } : {},
+          signal: controller.signal, cache: "no-store",
+        });
+        if (!response.ok) {
+          if (response.status < 500) canRetry = false;
+          throw new Error();
+        }
+        const data = await response.json();
         if (!Array.isArray(data.notes)) throw new Error();
-        if (mounted) { setNotes(data.notes); setState("ready"); }
-      }).catch(() => { if (mounted) setState("offline"); })
-      .finally(() => clearTimeout(timer));
-    return () => { mounted = false; controller.abort(); clearTimeout(timer); };
+        // A background read must never overwrite a note just saved on this device.
+        if (active && revision.current === before) { setNotes(data.notes); setState("ready"); }
+      } catch {
+        if (!active) return;
+        if (canRetry) retry = setTimeout(() => load(false), 1000);
+        else setState(previous => previous === "ready" ? previous : "offline");
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    void load(true);
+    return () => { active = false; controller.abort(); clearTimeout(retry); };
   }, [endpoint, attempt, receiptKey, local]);
+
+  useEffect(() => {
+    function refresh() {
+      if (!document.hidden) setAttempt(value => value + 1);
+    }
+    window.addEventListener("online", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("online", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
 
   useEffect(() => {
     if (!latest.current) return;
@@ -59,12 +89,14 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
     }
     setBusy(true);
     setMessage("");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...receiptHeaders() },
         body: JSON.stringify(Object.fromEntries(data)),
-        signal: AbortSignal.timeout(15000),
+        signal: controller.signal,
       });
       if (res.status === (local ? 202 : 201)) {
         const { pending, item, receipt: token } = await res.json();
@@ -74,6 +106,7 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
           receipt.current = token;
           try { sessionStorage.setItem(receiptKey, token); } catch { /* Keep the in-memory receipt. */ }
         }
+        revision.current += 1;
         latest.current = item.id;
         setNotes(previous => [{ ...item, pending: local }, ...previous.filter(n => n.id !== item.id)]);
         form.reset();
@@ -86,7 +119,7 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
         setMessage("The guestbook couldn’t accept this note. Please try again later.");
       }
     } catch { setMessage("I couldn’t confirm receipt. Your note is still here."); }
-    finally { setBusy(false); }
+    finally { clearTimeout(timer); setBusy(false); }
   }
 
   return <>
@@ -105,7 +138,7 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
       <p role="status">{state === "loading" ? "Opening the guestbook…" : state === "offline" ?
         "The guestbook is unavailable right now." : busy ? "Sending…" : message}</p>
     </form>
-    {endpoint && state === "offline" && <button className="outlined" onClick={() => setAttempt(n => n+1)}>Try again</button>}
+    {endpoint && state === "offline" && <button className="outlined" onClick={() => { setState("loading"); setAttempt(n => n+1); }}>Try again</button>}
     {state === "ready" && <section>
       <h2>Notes</h2>
       {!notes.length && <p className="quiet">No notes yet.</p>}
