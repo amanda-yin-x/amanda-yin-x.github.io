@@ -11,3 +11,5 @@ tsconfig.tsbuildinfo
 art-source/
 *.code-workspace
 .env.*
+
+/guestbook/relay/.wrangler/

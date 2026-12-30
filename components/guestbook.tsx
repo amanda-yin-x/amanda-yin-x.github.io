@@ -5,13 +5,16 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 
 type Note = { id: string; note: string; name: string; pending?: boolean };
 
-export function Guestbook({ endpoint, local }: { endpoint: string; local: boolean }) {
+type GuestbookProps = { endpoint: string; backup?: string; local: boolean };
+
+export function Guestbook({ endpoint, backup, local }: GuestbookProps) {
   const [notes, setNotes] = useState<Note[]>([]);
   const [state, setState] = useState<"loading" | "offline" | "ready">(endpoint ? "loading" : "offline");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const revision = useRef(0);
+  const connected = useRef(endpoint);
   const receipt = useRef("");
   const latest = useRef<string | null>(null);
   const receiptKey = "ayin:note-receipt:" + endpoint;
@@ -27,14 +30,24 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
       try { receipt.current = sessionStorage.getItem(receiptKey) || ""; } catch { /* Storage disabled */ }
     }
     const before = revision.current;
-    let active = true;
+    const first = connected.current;
+    const alternate = backup && (first === endpoint ? backup : endpoint);
+    const controller = new AbortController();
     let retry: ReturnType<typeof setTimeout>;
-    let controller: AbortController;
-    async function load(canRetry: boolean) {
-      controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
+    let startedBackup = false;
+    let outstanding = 0;
+
+    // Give the direct route a head start. A slow read can still finish if the
+    // other network path is unavailable. Only a successful read selects a route.
+    function tryAlternate() {
+      if (!alternate || startedBackup || controller.signal.aborted) return;
+      startedBackup = true;
+      void read(alternate);
+    }
+    async function read(url: string, canRetry = false) {
+      outstanding++;
       try {
-        const response = await fetch(endpoint, {
+        const response = await fetch(url, {
           headers: local && receipt.current ? { "X-Note-Receipt": receipt.current } : {},
           signal: controller.signal, cache: "no-store",
         });
@@ -44,19 +57,39 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
         }
         const data = await response.json();
         if (!Array.isArray(data.notes)) throw new Error();
-        // A background read must never overwrite a note just saved on this device.
-        if (active && revision.current === before) { setNotes(data.notes); setState("ready"); }
+        if (controller.signal.aborted) return;
+        controller.abort();
+        if (revision.current === before) {
+          connected.current = url;
+          setNotes(data.notes);
+          setState("ready");
+        }
       } catch {
-        if (!active) return;
-        if (canRetry) retry = setTimeout(() => load(false), 1000);
-        else setState(previous => previous === "ready" ? previous : "offline");
+        if (controller.signal.aborted) return;
+        if (alternate) tryAlternate();
+        else if (canRetry) {
+          retry = setTimeout(() => read(url), 1000);
+          return;
+        }
+        if (outstanding === 1) markOffline();
       } finally {
-        clearTimeout(timer);
+        outstanding--;
       }
     }
-    void load(true);
-    return () => { active = false; controller.abort(); clearTimeout(retry); };
-  }, [endpoint, attempt, receiptKey, local]);
+    function markOffline() {
+      if (controller.signal.aborted) return;
+      controller.abort();
+      setState(previous => previous === "ready" ? previous : "offline");
+    }
+    const deadline = setTimeout(markOffline, 20000);
+    if (alternate) retry = setTimeout(tryAlternate, 3500);
+    void read(first, true);
+    return () => {
+      controller.abort();
+      clearTimeout(retry);
+      clearTimeout(deadline);
+    };
+  }, [endpoint, backup, attempt, receiptKey, local]);
 
   useEffect(() => {
     function refresh() {
@@ -92,7 +125,8 @@ export function Guestbook({ endpoint, local }: { endpoint: string; local: boolea
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const res = await fetch(endpoint, {
+      // Never replay a write. A timeout can occur after Neon has saved it.
+      const res = await fetch(connected.current, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...receiptHeaders() },
         body: JSON.stringify(Object.fromEntries(data)),

@@ -6,7 +6,7 @@ Next.js 14 App Router with static HTML for GitHub Pages. Use Node 22 locally. Th
 
 Run `npm ci` and then `npm run dev -- --hostname 127.0.0.1 --port 4317`. For Happiness, run `npm run guestbook` in another terminal. Open http://127.0.0.1:4317. The site and adapter must agree on the exact origin.
 
-- `npm run lint`, `npm run typecheck` and `npm test` run ESLint, TypeScript and the isolated moderation test.
+- `npm run lint`, `npm run typecheck` and `npm test` run ESLint, TypeScript and isolated tests for moderation, allowed origins and the guestbook relay.
 - `npm run build` writes a static production export to `out/`. Run `npm start` to serve that export on the loopback interface. Set `PORT` to use another port.
 - Production uses the hosted Happiness API. Set `GUESTBOOK_PUBLIC_URL` to an empty string during a build to close the form. `LOCAL_REVIEW=1` enables the separate local adapter. Never publish that local output.
 - The export keeps flat HTML links and adds directory indexes for direct refreshes. Never put original art sources, editor configuration, service credentials or review data under `public/`.
@@ -26,6 +26,10 @@ Run `npm ci` and then `npm run dev -- --hostname 127.0.0.1 --port 4317`. For Hap
 ## Live Happiness notes
 
 GitHub Pages hosts the static site. The `happiness` Neon Function in the dedicated `amanda-yin-happiness` project accepts direct public submissions from the site. Visitors see the saved note immediately. The feed shows the latest 200 notes. The database retains older notes until removed. The function enforces text and name limits, rejects links and honeypot hits, blocks duplicate notes for a day and limits the whole guestbook to 12 posts per minute. No public moderation endpoint exists.
+
+The browser tries the direct Neon address first. If the read fails or takes more than 3.5 seconds, it also tries the Cloudflare Worker at `https://notes.amandayin.fyi/notes`. The first valid response selects the route for that page. Submissions are sent once through the working route. There is no second database or cached copy of the notes. Local previews and custom endpoint overrides never fall back to production.
+
+`guestbook/endpoints.json` holds the two public URLs. The Worker only forwards the guestbook path and keeps the original Origin for Neon's checks. To update it, use an authenticated Wrangler CLI from `guestbook/relay` and run `wrangler deploy`. Verify the backup with a GET and an OPTIONS request using the production site origin before publishing frontend changes. The Worker and Neon function deploy separately from GitHub Pages. To disable the backup, remove the `backup` prop in `app/good-things/page.tsx` and redeploy the site before detaching the Worker domain.
 
 Use the project owner’s authenticated Neon CLI from the repository root. These commands affect the live guestbook. Use the ID of the specific note to remove.
 
