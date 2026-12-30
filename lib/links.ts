@@ -20,7 +20,7 @@ export const links = {
   goodreads: "" as string,
   linkedIn: "https://www.linkedin.com/in/amanda-yin/",
   github: "https://github.com/amanda-yin-x",
-  cv: "/CV_Amanda_Yin_2026.pdf",
+  cv: "https://drive.google.com/file/d/1HEAsRJ3mv0d5bwyMCnBjRpd-HzpCDLj-/view?usp=sharing",
   unscripted: "https://www.notion.so/amandayin/Unscripted-29d261b5157b8104a98ef331634a2b61?source=copy_link",
   aisci: "https://aisafetyuci.org/research/eval-awareness-long-audits",
   arena: "https://www.arena.education/curriculum",

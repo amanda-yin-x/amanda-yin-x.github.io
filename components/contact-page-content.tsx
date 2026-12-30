@@ -1,5 +1,7 @@
 "use client";
 
+import { links as siteLinks } from "@/lib/links";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, FileText, Calendar, ArrowUpRight, Copy, Check } from "lucide-react";
@@ -35,7 +37,7 @@ export function ContactPageContent() {
     {
       icon: FileText,
       label: "CV",
-      href: "/CV_Amanda_Yin_2026.pdf",
+      href: siteLinks.cv,
       color: "bg-tiffanyMuted text-tiffany"
     }
   ];

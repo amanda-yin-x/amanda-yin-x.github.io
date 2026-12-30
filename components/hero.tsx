@@ -1,5 +1,7 @@
 "use client";
 
+import { links as siteLinks } from "@/lib/links";
+
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -337,7 +339,7 @@ export function Hero() {
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <a
-                  href="/CV_Amanda_Yin_2026.pdf"
+                  href={siteLinks.cv}
                   target="_blank"
                   rel="noreferrer"
                   className="group inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper transition-all hover:bg-inkLight"

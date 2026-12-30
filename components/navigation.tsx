@@ -1,5 +1,7 @@
 "use client";
 
+import { links as siteLinks } from "@/lib/links";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -79,7 +81,7 @@ export function Navigation() {
           <div className="flex items-center gap-3">
             {/* CV Download button - always visible */}
             <a
-              href="/CV_Amanda_Yin_2026.pdf"
+              href={siteLinks.cv}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-sm border border-borderDark bg-paper px-3 py-2 text-sm font-medium text-ink transition-all hover:border-tiffany hover:text-tiffany"
